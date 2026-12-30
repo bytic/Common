@@ -2,20 +2,12 @@
 
 namespace ByTIC\Common\Records\Media\Images;
 
-use Nip\Records\Record as Record;
-use Nip_File_Image;
+use Nip\Filesystem\Image;
 
 /**
  * Class Model
  * @package ByTIC\Common\Records\Media\Images
  * @deprecated use media library repo
- */
-class Model extends Nip_File_Image
-{
-
-/**
- * Class Model
- * @package ByTIC\Common\Records\Media\Images
  */
 class Model extends Image
 {
@@ -91,15 +83,15 @@ class Model extends Image
         return $this;
     }
 
-//    /**
-//     * @param string $name
-//     */
-//    public function setName($name)
-//    {
-//        parent::setName($name);
-//        $this->url = $this->getModel()->getImageURL($this->_type, $this->name);
-//        $this->path = $this->getModel()->getImagePath($this->_type, $this->name);
-//    }
+    //    /**
+    //     * @param string $name
+    //     */
+    //    public function setName($name)
+    //    {
+    //        parent::setName($name);
+    //        $this->url = $this->getModel()->getImageURL($this->_type, $this->name);
+    //        $this->path = $this->getModel()->getImagePath($this->_type, $this->name);
+    //    }
 
     /**
      * @param Image $image
@@ -119,7 +111,7 @@ class Model extends Image
     public function getDefaultWidth()
     {
         $option = "images_" . $this->getModel()->getManager()->getTable() . "_" . $this->_type . "_width";
-        return Options::instance()->$option;
+        return \Options::instance()->$option;
     }
 
     /**
@@ -128,7 +120,7 @@ class Model extends Image
     public function getDefaultHeight()
     {
         $option = "images_" . $this->getManager()->getTable() . "_" . $this->_type . "_height";
-        return Options::instance()->$option;
+        return \Options::instance()->$option;
     }
 
     /**

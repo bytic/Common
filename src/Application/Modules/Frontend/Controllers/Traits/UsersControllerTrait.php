@@ -3,11 +3,12 @@
 namespace ByTIC\Common\Application\Modules\Frontend\Controllers\Traits;
 
 use APP_Hybrid_Auth;
-use Nip\Controllers\Traits\AbstractControllerTrait;
 use ByTIC\Common\Application\Models\Users\Traits\AbstractUserTrait;
 use ByTIC\Common\Controllers\Traits\HasModels;
+use ByTIC\Common\Http\RedirectTarget;
 use Exception;
 use Hybrid_Endpoint;
+use Nip\Controllers\Traits\AbstractControllerTrait;
 use Nip\Form\AbstractForm;
 use User_Logins;
 
@@ -30,8 +31,9 @@ trait UsersControllerTrait
                 $this->afterLoginRedirect();
             }
         } else {
-            if ($_GET['message']) {
-                $loginForm->addMessage($_GET['message'], 'info');
+            if ($this->getRequest()->query->get('message')) {
+                // Anyone can write the parameters of a link, so this is never HTML
+                $loginForm->addMessage(htmlspecialchars((string) $this->getRequest()->query->get('message')), 'info');
             }
         }
 
@@ -57,10 +59,7 @@ trait UsersControllerTrait
      */
     public function afterLoginRedirect()
     {
-        $redirect = $this->getRequest()->query->get(
-            'redirect',
-            $this->Url()->default()
-        );
+        $redirect = $this->getRedirectTarget($this->Url()->default());
 
         $this->flashRedirect(
             $this->getModelManager()->getMessage('login-success'),
@@ -68,6 +67,14 @@ trait UsersControllerTrait
             'success',
             'index'
         );
+    }
+
+    /**
+     * The address of the "redirect" parameter, only if it is one of this site
+     */
+    protected function getRedirectTarget(string $default): string
+    {
+        return RedirectTarget::forCurrentHost($this->getRequest()->query->all()['redirect'] ?? null, $default);
     }
 
     /**
@@ -93,7 +100,7 @@ trait UsersControllerTrait
     public function loginWith()
     {
         $providerName = $_REQUEST["provider"];
-        $redirect = $_GET['redirect'];
+        $redirect = $this->getRedirectTarget('');
 
         $userProfile = $this->getAuthProvider()->authenticate($providerName);
 
@@ -107,7 +114,8 @@ trait UsersControllerTrait
                     $this->getModelManager()->getOAuthLinkURL([
                         'provider' => $providerName,
                         'redirect' => $redirect
-                    ]));
+                    ])
+                );
             }
 
             $userExist->doAuthentication();
@@ -181,15 +189,19 @@ trait UsersControllerTrait
 
     protected function afterRegisterRedirect()
     {
-        $redirect = $_GET['redirect'] ? $_GET['redirect'] : $this->Url()->default();
+        $redirect = $this->getRedirectTarget($this->Url()->default());
         $thankYouURL = $this->getModelManager()->getRegisterThankYouURL(['redirect' => $redirect]);
-        $this->flashRedirect($this->getModelManager()->getMessage('register-success'), $thankYouURL, 'success',
-            'index');
+        $this->flashRedirect(
+            $this->getModelManager()->getMessage('register-success'),
+            $thankYouURL,
+            'success',
+            'index'
+        );
     }
 
     public function registerThankYou()
     {
-        $redirect = $_GET['redirect'] ? $_GET['redirect'] : $this->Url()->default();
+        $redirect = $this->getRedirectTarget($this->Url()->default());
         $this->getView()->set('redirect', $redirect);
     }
 
@@ -214,10 +226,7 @@ trait UsersControllerTrait
         $formsProfile = $this->_getUser()->getForm('profile');
 
         if ($formsProfile->execute()) {
-            $redirect = $this->getRequest()->query->get(
-                'redirect',
-                $this->getModelManager()->getProfileURL()
-            );
+            $redirect = $this->getRedirectTarget($this->getModelManager()->getProfileURL());
             $this->flashRedirect(
                 $this->getModelManager()->getMessage('profile.success'),
                 $redirect
@@ -232,10 +241,7 @@ trait UsersControllerTrait
         $formPassword = $this->_getUser()->getForm('password');
 
         if ($formPassword->execute()) {
-            $redirect = $this->getRequest()->query->get(
-                'redirect',
-                $this->getModelManager()->getChangePasswordURL()
-            );
+            $redirect = $this->getRedirectTarget($this->getModelManager()->getChangePasswordURL());
             $this->flashRedirect(
                 $this->getModelManager()->getMessage('password.change'),
                 $redirect
@@ -307,8 +313,7 @@ trait UsersControllerTrait
             $this->_checkUser();
         } else {
             if ($this->_getUser()->authenticated()) {
-                header("Location: " . $this->Url()->default());
-                exit();
+                $this->redirect($this->Url()->default());
             }
         }
     }

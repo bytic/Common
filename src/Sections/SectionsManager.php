@@ -48,10 +48,18 @@ class SectionsManager extends \Nip\Records\AbstractModels\RecordManager
     public function initAll()
     {
         $colection = [];
-        foreach ($data as $key => $row) {
+        foreach ($this->getSectionsData() as $key => $row) {
             $colection[$key] = $this->getNewRecord($row);
         }
         return $colection;
+    }
+
+    /**
+     * The sections of the application, for example ['www' => ['name' => 'Home', 'subdomain' => 'www']]
+     */
+    protected function getSectionsData(): array
+    {
+        return [];
     }
 
     /**

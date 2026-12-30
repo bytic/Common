@@ -4,7 +4,6 @@ namespace ByTIC\Common\Records;
 
 use ByTIC\Common\Records\Export\AbstractExport;
 use ByTIC\Common\Records\Filters\FilterManager;
-use ByTIC\Common\Records\Traits\HasUrlGeneration\HasUrlGenerationRecordsTrait;
 use Nip\Records\Filters\Records\HasFiltersRecordsTrait;
 use Nip\Records\RecordManager;
 

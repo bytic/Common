@@ -1,6 +1,6 @@
 {
   "name": "bytic/common",
-  "description": "Common Classes used by Nip Framework",
+  "description": "Base controllers, forms, models and sign in for applications on the ByTIC framework",
   "authors": [
     {
       "name": "Gabriel Solomon",
@@ -24,34 +24,37 @@
     }
   },
   "require": {
-    "php": "^8.0",
+    "php": "^8.2",
     "ext-json": "*",
-    "bytic/framework": "^1.0|^2.0",
-    "bytic/auth": "^1.0|^2.0",
     "bytic/assets": "^1.0|^2.0",
-    "bytic/controllers-extra": "^1.0|^2.0",
-    "bytic/debugbar": "^1.0|^2.0",
-    "bytic/event-dispatcher": "^1.0|^2.0",
+    "bytic/auth": "^2.2",
+    "bytic/controllers-extra": "^2.0.5",
+    "bytic/debugbar": "^2.0",
+    "bytic/event-dispatcher": "^2.1",
+    "bytic/framework": "^2.1",
     "bytic/http-error-pages": "^1.0|^2.0",
     "bytic/mail-module": "^1.0|^2.0",
-    "bytic/migrations": "^0.12|^0.13",
     "bytic/media-library-module": "^1.0|^2.0",
-    "bytic/models-smart-properties": "^1.0|^2.0",
+    "bytic/migrations": "^0.13.6",
+    "bytic/models-smart-properties": "^2.0.2",
     "bytic/money": "^1.0|^2.0",
-    "bytic/orm-behaviors": "^1.0|^2.0",
     "bytic/navigation": "^1.0|^2.0",
     "bytic/newrelic": "^1.0|^2.0",
-    "bytic/notifier": "^1.0|^2.0"
+    "bytic/notifier": "^1.0|^2.0",
+    "bytic/orm-behaviors": "^2.0",
+    "symfony/security-csrf": "^6.4|^7.4|^8.0"
   },
   "require-dev": {
-    "bytic/phpqatools": "^1.0",
-    "paytic/payments": "^1.0",
-    "bytic/document-generator": "^1.0",
-    "symfony/http-client": "^5.0|^6.0|^7.0"
+    "phpunit/phpunit": "^9.6|^10.5|^11.5",
+    "symfony/framework-bundle": "^6.4|^7.4|^8.0"
   },
   "config": {
-    "allow-plugins": {
-      "dealerdirect/phpcodesniffer-composer-installer": true
-    }
-  }
+    "sort-packages": true
+  },
+  "suggest": {
+    "bytic/document-generator": "Needed by the PdfLetters traits",
+    "paytic/payments": "Needed by the payment classes"
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
 }

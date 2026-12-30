@@ -4,7 +4,11 @@ namespace ByTIC\Common\Security\Auth;
 
 use ByTIC\Common\Records\Record;
 use Nip\Database\Query\Select as SelectQuery;
+use Nip_Helper_Passwords;
 
+/**
+ * @deprecated use the traits of bytic/auth with ByTIC\Common\Security\LoginManager
+ */
 class Auth extends Record
 {
     protected $_authenticated = false;
@@ -23,7 +27,7 @@ class Auth extends Record
             $this->writeData($user->toArray());
 
             $this->id_session = session_id();
-            $this->last_login = date(DATE_DB);
+            $this->last_login = date('Y-m-d H:i:s');
             $this->save();
 
             $this->authenticated(true);
