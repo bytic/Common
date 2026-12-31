@@ -20,11 +20,16 @@ class Records extends AbstractRecords
     }
 
     /**
-     * The order of the statuses, and so the default one. Without it, both follow the order of the files on the disk.
+     * The order of the status classes, and so the default one. Without it, both follow the order of the files on the disk.
      */
     public function getStatusNames(): array
     {
-        return ['allocated', 'applicant'];
+        return ['Allocated', 'Applicant'];
+    }
+
+    public function getRegistrationStatusNames(): array
+    {
+        return ['FreeConfirmed', 'PaidConfirmed', 'Unpaid', 'Unregistered'];
     }
 
     /** @noinspection PhpMissingParentCallCommonInspection
