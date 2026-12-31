@@ -12,7 +12,6 @@ use ReflectionClass;
  */
 abstract class Generic extends GenericProperty
 {
-
     /**
      * @return string
      */
@@ -25,7 +24,7 @@ abstract class Generic extends GenericProperty
      * @return string
      * @throws \ReflectionException
      */
-    protected function generateNameFromClass()
+    protected function generateNameFromClass(): string
     {
         if ($this->hasManager()) {
             $namespaceTypes = $this->getManager()->getTypeNamespace();

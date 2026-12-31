@@ -12,13 +12,12 @@ namespace ByTIC\Common\Records\Media\Traits;
  */
 trait HydrateCollection
 {
-
     /**
      * Get file path folder
      *
      * @return string
      */
-    public function getPathFolder()
+    public function getPathFolder(): string
     {
         return $this->getCollectionPathFolder();
     }

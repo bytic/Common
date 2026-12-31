@@ -2,50 +2,22 @@
 
 namespace ByTIC\Common\Library;
 
-use Nip\Application\Application as NipApplication;
-use Nip\Config\Config;
-use Nip\Http\Response\Response;
-use Nip\Request;
+use Nip\Framework\Application as FrameworkApplication;
 
 /**
- * Class Application
- * @package ByTIC\Common\Library
+ * The application of bytic/framework with the providers of config/app.php of this package.
  */
-abstract class Application extends NipApplication
+abstract class Application extends FrameworkApplication
 {
     /**
-     * @inheritdoc
-     */
-    public function setupAutoLoaderPaths()
-    {
-        parent::setupAutoLoaderPaths();
-
-        $this->getAutoLoader()->addDirectory($this->path());
-    }
-
-    /**
+     * Used when the configuration has no app.providers.
+     *
      * @return array
      */
     public function getGenericProviders()
     {
-        $config = require dirname(dirname(__DIR__)).'/config/app.php';
+        $config = require dirname(__DIR__, 2) . '/config/app.php';
 
         return $config['providers'];
-    }
-
-    /**
-     * @param Request $request
-     * @param Response $response
-     * @return Response
-     */
-    public function filterResponse(Response $response, Request $request)
-    {
-        parent::filterResponse($response, $request);
-
-        if (!$request->isCLI() && $this->getStaging()->getStage()->inTesting()) {
-            $this->getDebugBar()->injectDebugBar($response);
-        }
-
-        return $response;
     }
 }

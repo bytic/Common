@@ -2,7 +2,6 @@
 
 namespace ByTIC\Common\Records;
 
-use ByTIC\Common\Records\Traits\HasUrlGeneration\HasUrlGenerationRecordTrait;
 use Nip\Collections\Registry;
 use Nip\Records\Record as NipRecord;
 
