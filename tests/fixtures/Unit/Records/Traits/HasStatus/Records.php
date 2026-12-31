@@ -13,6 +13,14 @@ class Records extends AbstractRecords
 {
     use RecordsTrait;
 
+    /**
+     * The order of the status classes, and so the default one. Without it, both follow the order of the files on the disk.
+     */
+    public function getStatusNames(): array
+    {
+        return ['Allocated', 'Applicant'];
+    }
+
     /** @noinspection PhpMissingParentCallCommonInspection
      * @return string
      */
