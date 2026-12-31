@@ -19,6 +19,14 @@ class Records extends AbstractRecords
         $this->registerSmartProperty('registration_status');
     }
 
+    /**
+     * The order of the statuses, and so the default one. Without it, both follow the order of the files on the disk.
+     */
+    public function getStatusNames(): array
+    {
+        return ['allocated', 'applicant'];
+    }
+
     /** @noinspection PhpMissingParentCallCommonInspection
      * @return string
      */
